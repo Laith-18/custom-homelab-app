@@ -19,3 +19,7 @@ enable_testing()
 add_executable(test_version tests/test_version.cpp)
 target_link_libraries(test_version PRIVATE stats)
 add_test(NAME test_version COMMAND test_version)
+
+add_executable(test_scopetimer tests/test_scopetimer.cpp)
+target_link_libraries(test_scopetimer PRIVATE stats)
+add_test(NAME test_scopetimer COMMAND test_scopetimer)

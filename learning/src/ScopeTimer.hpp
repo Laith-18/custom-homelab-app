@@ -1,7 +1,8 @@
+#pragma once
 #include <iostream>
 #include <string>
 #include <chrono>
-#pragma once
+#include <utility>
 
 class ScopeTimer {
 private:
