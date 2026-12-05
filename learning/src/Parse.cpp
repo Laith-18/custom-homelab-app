@@ -1,6 +1,8 @@
 #include "Parse.hpp"
 #include <charconv>
 #include <optional>
+#include <fstream>
+#include <sstream>
 
 
 std::string_view trim(const std::string_view& str) {
@@ -44,4 +46,60 @@ std::optional<long long> parseInt(std::string_view s) {
         return std::nullopt;  // trailing characters, e.g. "12abc"
     }
     return value;
+}
+
+std::optional<std::string> readFile(const std::filesystem::path& path) {
+    std::ifstream file(path);
+    if (!file.is_open()) {
+        return std::nullopt;
+    }
+
+    std::ostringstream ss;
+    ss << file.rdbuf();
+    return ss.str();
+
+}
+
+std::unordered_map<std::string, long long> parseMeminfo(const std::string& text) {
+    std::unordered_map<std::string, long long> result;
+    std::istringstream in(text);
+    std::string line;
+
+    while (std::getline(in, line)) {
+        auto colon = line.find(':');
+        if (colon == std::string::npos) {
+            continue;
+        }
+
+        // Copy the key into a std::string: a view into `line` dies when `line` changes.
+        std::string key(trim(std::string_view(line).substr(0, colon)));
+
+        std::string_view value = trim(std::string_view(line).substr(colon + 1));
+        if (value.ends_with("kB")) {
+            value.remove_suffix(2);
+            value = trim(value);
+        }
+
+        auto number = parseInt(value);
+        if (number) {
+            result[key] = *number;
+        }
+    }
+    return result;
+}
+
+std::optional<RamStats> ramStats(const std::string& text) {
+    auto meminfo = parseMeminfo(text);
+    auto total = meminfo.find("MemTotal");
+    auto available = meminfo.find("MemAvailable");
+    if (total == meminfo.end() || available == meminfo.end() || total->second <= 0) {
+        return std::nullopt;
+    }
+
+    RamStats stats;
+    stats.totalBytes = static_cast<std::uint64_t>(total->second * 1024);
+    stats.availableBytes = static_cast<std::uint64_t>(available->second * 1024);
+    stats.usedPercent = static_cast<double>(total->second - available->second)
+                        / static_cast<double>(total->second) * 100.0;
+    return stats;
 }
