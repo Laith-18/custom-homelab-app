@@ -3,6 +3,7 @@ project(hub_learning LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_compile_options(-Wall -Wextra -pedantic)
 
@@ -11,7 +12,7 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
   add_link_options(-fsanitize=address,undefined)
 endif()
 
-add_library(stats STATIC src/Version.cpp)
+add_library(stats STATIC src/Version.cpp src/Parse.cpp)
 target_include_directories(stats PUBLIC src)
 
 enable_testing()
@@ -23,3 +24,7 @@ add_test(NAME test_version COMMAND test_version)
 add_executable(test_scopetimer tests/test_scopetimer.cpp)
 target_link_libraries(test_scopetimer PRIVATE stats)
 add_test(NAME test_scopetimer COMMAND test_scopetimer)
+
+add_executable(test_parse tests/test_parse.cpp)
+target_link_libraries(test_parse PRIVATE stats)
+add_test(NAME test_parse COMMAND test_parse)
