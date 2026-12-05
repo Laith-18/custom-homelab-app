@@ -1,0 +1,5 @@
+/Users/laith/Documents/Homelab/App development/custom-homelab-app/learning/build/CMakeFiles/stats.dir
+/Users/laith/Documents/Homelab/App development/custom-homelab-app/learning/build/CMakeFiles/test_version.dir
+/Users/laith/Documents/Homelab/App development/custom-homelab-app/learning/build/CMakeFiles/test.dir
+/Users/laith/Documents/Homelab/App development/custom-homelab-app/learning/build/CMakeFiles/edit_cache.dir
+/Users/laith/Documents/Homelab/App development/custom-homelab-app/learning/build/CMakeFiles/rebuild_cache.dir
