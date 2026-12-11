@@ -12,8 +12,11 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
   add_link_options(-fsanitize=address,undefined)
 endif()
 
+find_package(nlohmann_json 3 REQUIRED)
+
 add_library(stats STATIC src/Version.cpp src/Parse.cpp src/Cpu.cpp src/Sensors.cpp src/Disk.cpp)
 target_include_directories(stats PUBLIC src)
+target_link_libraries(stats PUBLIC nlohmann_json::nlohmann_json)
 
 enable_testing()
 
