@@ -12,7 +12,7 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
   add_link_options(-fsanitize=address,undefined)
 endif()
 
-add_library(stats STATIC src/Version.cpp src/Parse.cpp src/Cpu.cpp src/Sensors.cpp)
+add_library(stats STATIC src/Version.cpp src/Parse.cpp src/Cpu.cpp src/Sensors.cpp src/Disk.cpp)
 target_include_directories(stats PUBLIC src)
 
 enable_testing()
@@ -36,3 +36,7 @@ add_test(NAME test_cpu COMMAND test_cpu)
 add_executable(test_sensors tests/test_sensors.cpp)
 target_link_libraries(test_sensors PRIVATE stats)
 add_test(NAME test_sensors COMMAND test_sensors)
+
+add_executable(test_disk tests/test_disk.cpp)
+target_link_libraries(test_disk PRIVATE stats)
+add_test(NAME test_disk COMMAND test_disk)
