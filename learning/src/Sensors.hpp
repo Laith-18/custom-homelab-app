@@ -7,7 +7,7 @@
 struct Sensor {
     std::string chip;
     std::string label;
-    double celsius;
+    double celsius{};
 };
 
-const std::vector<Sensor> readSensors(const std::filesystem::path& hwmonRoot = "/sys/class/hwmon");
+std::vector<Sensor> readSensors(const std::filesystem::path& hwmonRoot = "/sys/class/hwmon");
