@@ -12,7 +12,7 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
   add_link_options(-fsanitize=address,undefined)
 endif()
 
-add_library(stats STATIC src/Version.cpp src/Parse.cpp)
+add_library(stats STATIC src/Version.cpp src/Parse.cpp src/Cpu.cpp)
 target_include_directories(stats PUBLIC src)
 
 enable_testing()
@@ -28,3 +28,7 @@ add_test(NAME test_scopetimer COMMAND test_scopetimer)
 add_executable(test_parse tests/test_parse.cpp)
 target_link_libraries(test_parse PRIVATE stats)
 add_test(NAME test_parse COMMAND test_parse)
+
+add_executable(test_cpu tests/test_cpu.cpp)
+target_link_libraries(test_cpu PRIVATE stats)
+add_test(NAME test_cpu COMMAND test_cpu)

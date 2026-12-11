@@ -1,4 +1,5 @@
 #include "Cpu.hpp"
+#include <algorithm>
 #include <sstream>
 
 std::uint64_t CpuTimes::idleAll() const {
@@ -32,12 +33,18 @@ std::optional<CpuTimes> parseCpuLine(const std::string& text) {
 }
 
 double cpuPercent(const CpuTimes& before, const CpuTimes& after) {
-    auto totalDiff = after.total() - before.total();
-    auto idleDiff = after.idleAll() - before.idleAll();
+    auto beforeTotal = before.total();
+    auto afterTotal  = after.total();
+    auto beforeIdle  = before.idleAll();
+    auto afterIdle   = after.idleAll();
 
-    if (totalDiff == 0) {
+    // Check first: unsigned subtraction can't go negative, it wraps to a huge number.
+    if (afterTotal <= beforeTotal || afterIdle < beforeIdle) {
         return 0.0;
     }
 
-    return (static_cast<double>(totalDiff - idleDiff) / static_cast<double>(totalDiff)) * 100.0;
+    auto totalDiff = static_cast<double>(afterTotal - beforeTotal);
+    auto idleDiff  = static_cast<double>(afterIdle - beforeIdle);
+
+    return std::clamp((1.0 - idleDiff / totalDiff) * 100.0, 0.0, 100.0);
 }
