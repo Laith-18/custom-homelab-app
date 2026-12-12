@@ -47,3 +47,6 @@ add_test(NAME test_disk COMMAND test_disk)
 add_executable(test_systemstats tests/test_systemstats.cpp)
 target_link_libraries(test_systemstats PRIVATE stats)
 add_test(NAME test_systemstats COMMAND test_systemstats)
+
+add_executable(stats_demo src/main.cpp)
+target_link_libraries(stats_demo PRIVATE stats)
