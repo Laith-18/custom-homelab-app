@@ -7,12 +7,12 @@
 int main() {
     assert(trim(" hi \n") == "hi");
     assert(trim("") == "");
-    assert(parseInt(std::string_view("42")) == 42);
-    assert(parseInt(std::string_view(" 42\n")) == 42);
-    assert(parseInt(std::string_view("-7")) == -7);
-    assert(parseInt(std::string_view("")) == std::nullopt);
-    assert(parseInt(std::string_view("4x2")) == std::nullopt);
-    assert(parseInt(std::string_view("99999999999999999999")) == std::nullopt);
+    assert(parseInt("42") == 42);
+    assert(parseInt(" 42\n") == 42);
+    assert(parseInt("-7") == -7);
+    assert(parseInt("") == std::nullopt);
+    assert(parseInt("4x2") == std::nullopt);
+    assert(parseInt("99999999999999999999") == std::nullopt);
 
     const std::string meminfo =
         "MemTotal: 16303224 kB\n"
