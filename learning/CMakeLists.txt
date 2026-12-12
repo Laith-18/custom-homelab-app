@@ -14,7 +14,7 @@ endif()
 
 find_package(nlohmann_json 3 REQUIRED)
 
-add_library(stats STATIC src/Version.cpp src/Parse.cpp src/Cpu.cpp src/Sensors.cpp src/Disk.cpp)
+add_library(stats STATIC src/Version.cpp src/Parse.cpp src/Cpu.cpp src/Sensors.cpp src/Disk.cpp src/SystemStats.cpp)
 target_include_directories(stats PUBLIC src)
 target_link_libraries(stats PUBLIC nlohmann_json::nlohmann_json)
 
@@ -43,3 +43,7 @@ add_test(NAME test_sensors COMMAND test_sensors)
 add_executable(test_disk tests/test_disk.cpp)
 target_link_libraries(test_disk PRIVATE stats)
 add_test(NAME test_disk COMMAND test_disk)
+
+add_executable(test_systemstats tests/test_systemstats.cpp)
+target_link_libraries(test_systemstats PRIVATE stats)
+add_test(NAME test_systemstats COMMAND test_systemstats)
