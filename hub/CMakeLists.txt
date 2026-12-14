@@ -17,7 +17,7 @@ find_package(nlohmann_json 3 REQUIRED)
 find_package(CURL REQUIRED)
 
 add_library(hub_core STATIC
-  src/Config.cpp src/Secrets.cpp
+  src/Config.cpp src/Secrets.cpp src/Http.cpp src/Routes.cpp
   src/Version.cpp src/Parse.cpp src/Cpu.cpp src/Sensors.cpp src/Disk.cpp src/SystemStats.cpp)
 target_include_directories(hub_core PUBLIC src)
 target_link_libraries(hub_core PUBLIC nlohmann_json::nlohmann_json Drogon::Drogon)

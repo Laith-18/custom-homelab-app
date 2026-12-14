@@ -2,6 +2,8 @@
 #include "Secrets.hpp"
 #include <drogon/drogon.h>
 #include <iostream>
+#include "SystemStats.hpp"
+#include "Routes.hpp"
 
 int main() {
     try {
@@ -22,6 +24,17 @@ int main() {
             .addListener(config.bindAddress, static_cast<uint16_t>(config.port))
             .setThreadNum(4);
 
+        SystemStats stats;
+        stats.snapshot(); // prime the stats so the first API call has a valid snapshot
+        registerRoutes(stats);
+
+        // Request log: one line per request, e.g. "GET /api/system 200".
+        drogon::app().registerPostHandlingAdvice(
+            [](const drogon::HttpRequestPtr& req, const drogon::HttpResponsePtr& resp) {
+                std::cerr << req->methodString() << " " << req->path() << " "
+                          << static_cast<int>(resp->statusCode()) << "\n";
+            });
+
         drogon::app().run(); // blocks until Ctrl+C
     } catch (const std::exception& e) {
         std::cerr << "startup failed: " << e.what() << "\n";
@@ -29,3 +42,5 @@ int main() {
     }
     return 0;
 }
+
+
