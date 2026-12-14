@@ -24,7 +24,9 @@ add_executable(hub src/main.cpp)
 target_link_libraries(hub PRIVATE hub_core)
 
 enable_testing()
-# One executable per test file, linked to hub_core and registered with add_test, e.g.:
-#   add_executable(test_config tests/test_config.cpp)
-#   target_link_libraries(test_config PRIVATE hub_core)
-#   add_test(NAME test_config COMMAND test_config)
+# One executable per test file, linked to hub_core and registered with add_test.
+foreach(t test_config test_secrets)
+  add_executable(${t} tests/${t}.cpp)
+  target_link_libraries(${t} PRIVATE hub_core)
+  add_test(NAME ${t} COMMAND ${t})
+endforeach()
