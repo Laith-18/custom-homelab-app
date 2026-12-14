@@ -7,6 +7,9 @@
 #include <nlohmann/json.hpp>
 #include <optional>
 #include <vector>
+#include <mutex>
+
+
 
 struct Snapshot {
     double cpuPercent{};                // always has a value (0.0 if unknown)
@@ -18,6 +21,7 @@ struct Snapshot {
 
 class SystemStats {
     private:
+        std::mutex mutex_;
         std::filesystem::path procRoot_;
         std::filesystem::path hwmonRoot_;
         std::filesystem::path diskMount_;

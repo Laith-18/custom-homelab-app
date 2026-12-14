@@ -5,6 +5,7 @@ SystemStats::SystemStats(const std::filesystem::path& procRoot, const std::files
 }
 
 Snapshot SystemStats::snapshot() {
+    std::scoped_lock<std::mutex> lock(mutex_);
     Snapshot snap;
     //snapshot: create a Snapshot and set cpuPercent to 0.0
     snap.cpuPercent = 0.0;
