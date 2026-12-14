@@ -1,5 +1,4 @@
 #include "Config.hpp"
-
 #include <cstdlib>
 #include <fstream>
 #include <optional>
@@ -21,12 +20,7 @@ std::filesystem::path defaultConfigDir() {
 Config loadConfig(const std::filesystem::path& configDir) {
     Config config;
 
-    try{
-    std::filesystem::exists(configDir / "hermes.key");
     config.keyFile = configDir / "hermes.key";
-    } catch (const std::exception& e) {
-        throw std::runtime_error("Failed to check for hermes.key file: " + std::string(e.what()));
-    }
 
     const auto configFile = configDir / "config.json";
     std::ifstream in(configFile);
